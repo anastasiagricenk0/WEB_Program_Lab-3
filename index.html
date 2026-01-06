@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Розрахунок прямокутника</title>
+<script>
+function calculate() {
+    const length = parseFloat(document.getElementById('length').value) || 0;
+    const width = parseFloat(document.getElementById('width').value) || 0;
+
+    const perimeter = 2 * (length + width);
+    const area = length * width;
+    const diagonal = Math.sqrt(length*length + width*width);
+
+    document.getElementById('perimeter').textContent = perimeter;
+    document.getElementById('area').textContent = area;
+    document.getElementById('diagonal').textContent = diagonal.toFixed(4);
+}
+</script>
+</head>
+<body>
+<h2>Розрахунок прямокутника</h2>
+
+<label>Довжина</label><br>
+<input type="number" id="length" value="2" oninput="calculate()"><br><br>
+
+<label>Ширина</label><br>
+<input type="number" id="width" value="3" oninput="calculate()"><br><br>
+
+<p>Периметр: <span id="perimeter">10</span></p>
+<p>Площа: <span id="area">6</span></p>
+<p>Довжина діагоналі: <span id="diagonal">3.6056</span></p>
+
+</body>
+</html>
